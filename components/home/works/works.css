@@ -1,0 +1,7 @@
+/*
+  WORKS (station concourse): section-local styles. Scoped to [data-section="works"].
+*/
+[data-section="works"] {
+  --works-board: var(--color-ink-950);
+  --works-board-text: #f5c518; /* split-flap amber */
+}

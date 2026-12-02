@@ -1,0 +1,18 @@
+# Runs on every pull request: if lint, type-check or the production build fails, the PR shows a red ✗
+# and should not be merged. Vercel builds its own preview separately.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check

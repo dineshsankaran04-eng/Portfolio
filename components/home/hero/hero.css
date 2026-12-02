@@ -1,0 +1,10 @@
+/*
+  HERO: section-local styles (the "free zone").
+  Every rule starts with [data-section="hero"], so nothing here can leak into other sections.
+  Local tokens (--hero-*) can drift from the core palette for this section only.
+*/
+[data-section="hero"] {
+  --hero-sky: var(--color-crimson-500);
+  --hero-base: var(--color-ink-900);
+  background: linear-gradient(to bottom, var(--hero-sky) 0 50%, var(--hero-base) 100%);
+}

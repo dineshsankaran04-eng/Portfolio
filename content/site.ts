@@ -1,0 +1,37 @@
+/*
+  SITE-WIDE INFO: name, role, links. Edit here, it updates everywhere.
+  Values marked TODO are waiting on Dinesh (see docs/CONTENT_AND_ASSET_CHECKLIST.md).
+*/
+
+export const site = {
+  shortName: "Dinesh",
+  fullName: "Dinesh Kumar S",
+  role: "UX Designer & Product Builder",
+  employer: "Syncfusion",
+  location: "Chennai, India",
+  copyrightYear: "2026",
+  description:
+    "Dinesh Kumar S is a UX Designer at Syncfusion in Chennai who designs useful digital experiences and enjoys building independent products.",
+  url: "https://example.com", // TODO: domain (Q7)
+  resume: "/resume.pdf", // TODO: add the PDF to /public
+  email: "", // TODO (F6)
+  socials: [
+    // TODO (F6): add real links, e.g. { label: "LinkedIn", href: "https://linkedin.com/in/…" }
+  ] as { label: string; href: string }[],
+};
+
+/* Homepage sections, in order. Navigation reads this list. */
+export const homeSections = [
+  { id: "works", label: "Works" },
+  { id: "decisions", label: "Decisions" },
+  { id: "explorations", label: "Explorations" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+] as const;
+
+export const navLinks = [
+  { href: "/#works", label: "Works" },
+  { href: "/#decisions", label: "Decisions" },
+  { href: "/#explorations", label: "Explorations" },
+  { href: "/about", label: "About" },
+] as const;
