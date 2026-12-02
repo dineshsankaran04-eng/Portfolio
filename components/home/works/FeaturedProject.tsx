@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Project } from "@/content/types";
 import { Button, ArrowUpRight } from "@/components/ui/Button";
 import { duration, ease } from "@/components/motion/tokens";
+import { caseHref } from "@/content/site";
 
 /*
   FEATURED PROJECT: the print lying on the desk for the selected card.
@@ -54,10 +55,10 @@ export function FeaturedProject({ project, readMinutes }: { project: Project; re
           <p className="mt-1 text-sm text-fg-muted">{project.role}</p>
           <p className="mt-3 text-[0.95rem] leading-relaxed">{project.summary}</p>
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <Button href={`/projects/${project.slug}`} icon={<ArrowUpRight />}>
+            <Button href={caseHref(project.slug)} icon={<ArrowUpRight />}>
               Read the case study
             </Button>
-            <Button href={`/projects/${project.slug}?version=short`} variant="ghost" className="works-print-short">
+            <Button href={caseHref(project.slug, "short")} variant="ghost" className="works-print-short">
               Short on time? {readMinutes ? `${readMinutes}-min version` : "Conscious version"}
             </Button>
           </div>

@@ -1,12 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type PanInfo } from "motion/react";
 import type { Project } from "@/content/types";
 import { spring } from "@/components/motion/tokens";
 import { CardBack, ProjectCard } from "./ProjectCard";
 import { Hand } from "./Hand";
+import { caseHref } from "@/content/site";
+import { PageLink } from "@/components/ui/PageLink";
 
 /*
   CARD FAN: the hand of playing cards (Motion).
@@ -86,15 +87,15 @@ export function CardFan({
           return (
             <motion.div key={project.slug} {...common} data-selected={isSel || undefined}>
               {isSel ? (
-                <Link
-                  href={`/projects/${project.slug}`}
+                <PageLink
+                  href={caseHref(project.slug)}
                   aria-label={`${label}, selected. Open the case study`}
                   className="works-fan-hit"
                   draggable={false}
                   onClick={(e) => dragged.current && e.preventDefault()}
                 >
                   <ProjectCard project={project} rank={i + 1} />
-                </Link>
+                </PageLink>
               ) : (
                 <button
                   type="button"

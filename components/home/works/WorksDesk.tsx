@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import type { Project } from "@/content/types";
 import { FeaturedProject } from "./FeaturedProject";
 import { CardFan } from "./CardFan";
+import { caseHref } from "@/content/site";
+import { PageLink } from "@/components/ui/PageLink";
 
 /*
   WORKS DESK: the wooden desk that holds everything, and the one place that knows which project is selected.
@@ -37,10 +38,10 @@ export function WorksDesk({ projects, shortMinutes }: { projects: Project[]; sho
       <CardFan projects={projects} selected={selected} onSelect={setSelected} />
 
       {/* The round "coaster" on the desk, as in the board reference (desktop) */}
-      <Link href={`/projects/${project.slug}?version=short`} className="works-stamp">
+      <PageLink href={caseHref(project.slug, "short")} className="works-stamp">
         <span className="works-stamp-small">Don&apos;t have time to read?</span>
         <span className="works-stamp-big">Read the conscious version</span>
-      </Link>
+      </PageLink>
 
       <p className="sr-only" aria-live="polite">
         Showing {project.title}, {selected + 1} of {n}.

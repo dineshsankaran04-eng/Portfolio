@@ -42,7 +42,7 @@ export function Button({ variant = "primary", icon, className, children, ...rest
   );
   if ("href" in rest && rest.href !== undefined) {
     const { href, ...linkProps } = rest;
-    const external = /^https?:|^mailto:/.test(href) || href.endsWith(".pdf");
+    const external = /^https?:|^mailto:/.test(href) || href.endsWith(".pdf") || /\.html(\?|#|$)/.test(href); // .html = preview file links
     return external ? (
       <a href={href} className={classes} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
         {content}

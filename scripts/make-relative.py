@@ -1,7 +1,8 @@
 """Rewrites a static export so it works from any folder: all /_next/ paths become
 relative ./nx/ paths (the artifact host reserves names starting with "_").
 Usage: python3 scripts/make-relative.py out preview-artifact
-Only the homepage (index.html) is kept: links to other pages need the real site."""
+Keeps the homepage, the case study pages (projects/<slug>/index.html) and public images.
+Case study pages get <base href="../../">, so every relative link resolves from the preview's root."""
 import re, shutil, sys, pathlib
 src, dst = map(pathlib.Path, sys.argv[1:3])
 if dst.exists(): shutil.rmtree(dst)
@@ -10,10 +11,23 @@ dst.mkdir(parents=True)
 shutil.copytree(src / "_next", dst / "nx", ignore=lambda d, names: [n for n in names if n.startswith("_")])
 for f in ["index.html", "favicon.ico"]:
     shutil.copy(src / f, dst / f)
+if (src / "images").exists():
+    shutil.copytree(src / "images", dst / "images")
+pages = [dst / "index.html"]
+for page in (src / "projects").glob("*/index.html"):
+    out = dst / page.relative_to(src)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(page, out)
+    pages.append(out)
 q = re.compile(r'(?<=["\'(`])/_next/|(?<=\\")/_next/')
-html = (dst / "index.html").read_text()
-html = q.sub("./nx/", html).replace('"/favicon.ico', '"./favicon.ico')
-(dst / "index.html").write_text(html)
+img = re.compile(r'(?<=["\'(`])/images/|(?<=\\")/images/|(?<=, )/images/')
+for page in pages:
+    html = page.read_text()
+    html = q.sub("./nx/", html).replace('"/favicon.ico', '"./favicon.ico')
+    html = img.sub("./images/", html)
+    if page != dst / "index.html":
+        html = html.replace("<head>", '<head><base href="../../">', 1)
+    page.write_text(html)
 for js in (dst / "nx").rglob("*.js"):
     js.write_text(q.sub("./nx/", js.read_text()))
 for css in (dst / "nx").rglob("*.css"):

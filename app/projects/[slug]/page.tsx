@@ -7,6 +7,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
 import { CaseBody } from "@/components/case-study/CaseBody";
 import { ConsciousToggle } from "@/components/case-study/ConsciousToggle";
+import { caseHref, worksHref } from "@/content/site";
 
 /*
   CASE STUDY PAGE: /projects/<slug>. One page per project in content/projects.ts.
@@ -77,8 +78,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
             <p className="mt-3 font-display text-h2">{next.title}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button href={`/projects/${next.slug}`}>Read it</Button>
-            <Button href="/#works" variant="secondary">
+            <Button href={caseHref(next.slug)}>Read it</Button>
+            <Button href={worksHref} variant="secondary">
               Back to the desk
             </Button>
           </div>

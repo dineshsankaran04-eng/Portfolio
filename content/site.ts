@@ -47,3 +47,14 @@ export const navLinks: { href: string; label: string }[] = isPreview
     ];
 
 export const contactHref = isPreview ? "#contact" : "/#contact";
+
+/*
+  Links to a case study. In the shareable preview every page is a plain file, so links point at the file
+  (case pages get <base href="../../"> in scripts/make-relative.py, so the same link works from any page).
+*/
+export const caseHref = (slug: string, version?: "short") =>
+  isPreview
+    ? `projects/${slug}/index.html${version ? `?version=${version}` : ""}`
+    : `/projects/${slug}${version ? `?version=${version}` : ""}`;
+
+export const worksHref = isPreview ? "index.html#works" : "/#works";
