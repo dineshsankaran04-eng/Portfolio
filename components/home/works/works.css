@@ -48,28 +48,75 @@
   align-items: center;
 }
 [data-section="works"] .works-print {
-  width: min(100%, 60rem);
+  position: relative;
+  width: min(100%, 62rem);
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: clamp(1rem, 2.5vw, 2rem);
-  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  padding: clamp(1rem, 2vw, 1.75rem) clamp(1rem, 2.5vw, 2.25rem);
   border-radius: 0.5rem;
+  background: var(--color-parchment-50);
   box-shadow:
     0 1px 0 rgb(0 0 0 / 0.1),
     0 18px 30px -8px rgb(0 0 0 / 0.45),
     0 4px 10px rgb(0 0 0 / 0.25);
 }
-[data-section="works"] .works-print-photo {
+[data-section="works"] .works-print-sparkles {
+  position: absolute;
+  inset: 0;
+  color: var(--color-sepia-400);
+  pointer-events: none;
+}
+/* The illustration: a cut-out picture sitting straight on the paper */
+[data-section="works"] .works-print-art {
   position: relative;
+  aspect-ratio: 4 / 3;
   min-height: 15rem;
-  border-radius: 0.3rem;
+}
+/* Stand-in until the illustration exists: the cover, framed like a photo */
+[data-section="works"] .works-print-art-photo {
+  aspect-ratio: 16 / 11;
+  border-radius: 0.4rem;
   overflow: hidden;
   outline: 1.5px solid var(--color-ink-900);
   background: var(--color-ink-900);
+  transform: rotate(-2deg);
+  box-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.35);
 }
 [data-section="works"] .works-print-text {
-  padding: 0.5rem 0.75rem 0.75rem 0;
-  align-self: center;
+  position: relative;
+  padding-block: 0.5rem;
+}
+[data-section="works"] .works-print-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1.4rem + 2.6vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  color: var(--color-crimson-600);
+}
+/* Thin details line, separated by hairlines like the reference */
+[data-section="works"] .works-print-details {
+  margin-top: 1rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-700);
+}
+[data-section="works"] .works-print-details span + span::before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 0.8em;
+  margin-inline: 0.6rem;
+  background: var(--color-ink-700);
+  opacity: 0.4;
+  vertical-align: -0.05em;
 }
 [data-section="works"] .works-arrow {
   display: grid;
@@ -300,9 +347,11 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
   }
-  [data-section="works"] .works-print-photo {
+  [data-section="works"] .works-print-art {
     min-height: 0;
-    aspect-ratio: 16 / 9;
+  }
+  [data-section="works"] .works-print-art-photo {
+    transform: none;
   }
   [data-section="works"] .works-print-text {
     padding: 0 0.25rem 0.5rem;
