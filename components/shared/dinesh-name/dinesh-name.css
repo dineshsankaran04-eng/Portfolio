@@ -1,0 +1,196 @@
+/*
+  DINESH NAME styles: ported from Dinesh's standalone component (dinesh-hero.html).
+  Everything is prefixed dn- and scoped to this component.
+*/
+.dn-hero{
+  position:relative;
+  isolation:isolate;
+  font-family:var(--font-sans),system-ui,sans-serif;
+}
+/* Full comic backdrop (black, speed lines, grain). Used for the footer sign-off; the hero uses no backdrop. */
+.dn-hero.dn-backdrop{
+  overflow:hidden;
+  background:#0a0a0a;
+  padding:clamp(70px,11vw,150px) clamp(14px,4vw,48px) clamp(40px,6vw,80px);
+}
+.dn-backdrop::before{                 /* comic speed lines */
+  content:"";position:absolute;inset:-20%;z-index:-2;
+  background:repeating-conic-gradient(from 3deg at 50% 50%,
+      rgba(255,255,255,.055) 0deg .5deg, transparent .5deg 4.3deg,
+      rgba(255,255,255,.03) 4.3deg 4.6deg, transparent 4.6deg 9deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 30%,#000 95%);
+          mask:radial-gradient(closest-side,transparent 30%,#000 95%);
+}
+.dn-backdrop::after{                  /* grain + vignette */
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.75) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* coloured glow that follows the active letter */
+.dn-glow{
+  position:absolute;left:var(--gx,50%);top:45%;z-index:-1;
+  width:min(60vw,620px);aspect-ratio:1;translate:-50% -50%;
+  background:radial-gradient(circle,var(--ga,transparent) 0%,transparent 62%);
+  opacity:0;transition:opacity .4s,left .45s cubic-bezier(.34,1.4,.64,1);
+  pointer-events:none;
+}
+.dn-hero.has-active .dn-glow{opacity:.32}
+
+.dn-word{
+  position:relative;width:100%;max-width:1100px;margin:0 auto;
+  aspect-ratio:920/360;
+}
+.dn-word.shake{animation:dn-shake .32s linear}
+@keyframes dn-shake{
+  0%,100%{transform:none}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}
+  60%{transform:translate(-3px,-1px)}80%{transform:translate(2px,1px)}
+}
+
+.dn-l{
+  position:absolute;inset:0;width:100%;height:100%;
+  overflow:visible;pointer-events:none;outline:none;
+  translate:var(--dx,0%) 0;
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1),
+             translate .5s cubic-bezier(.34,1.56,.64,1),
+             filter .3s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.dn-hit{pointer-events:all;cursor:pointer;fill:transparent}
+.dn-word.has-active .dn-l:not(.is-active){filter:brightness(.55) saturate(.6)}
+
+/* active letter: squash → stretch → settle */
+.dn-l.is-active{
+  z-index:5;
+  transform:translateY(-4%) scale(1.18) rotate(-3deg);
+  animation:dn-pop .7s cubic-bezier(.2,.9,.3,1.15) both;
+}
+@keyframes dn-pop{
+  0%  {transform:none}
+  18% {transform:translateY(1.5%) scale(1.2,.86) rotate(1deg)}
+  42% {transform:translateY(-8%) scale(1.06,1.32) rotate(-6deg)}
+  64% {transform:translateY(-3%) scale(1.25,1.1) rotate(-1.5deg)}
+  82% {transform:translateY(-4.6%) scale(1.15,1.21) rotate(-3.6deg)}
+  100%{transform:translateY(-4%) scale(1.18) rotate(-3deg)}
+}
+
+.dn-shadow{fill:#000}
+.dn-outline{fill:#1c1c1c;stroke:#000;stroke-width:9;stroke-linejoin:round}
+.dn-rim{fill:none;stroke:#4a4a4a;stroke-width:1.6;stroke-linejoin:round;transition:stroke .25s,stroke-width .25s}
+.dn-colorbg,.dn-pop,.dn-fx,.dn-sfx{opacity:0;transition:opacity .22s ease}
+.dn-gray{transition:opacity .22s ease}
+.dn-grain{opacity:.55;transition:opacity .25s}
+.dn-dots{opacity:.5;transition:opacity .25s}
+
+.is-active .dn-colorbg,.is-active .dn-pop,.is-active .dn-fx{opacity:1}
+.is-active .dn-gray{opacity:0}
+.is-active .dn-grain{opacity:.2}
+.is-active .dn-dots{opacity:.25}
+.is-active .dn-rim{stroke:var(--rim);stroke-width:5}
+.is-active .dn-pop{pointer-events:visiblePainted}
+
+/* the subject breaking out of its letter */
+.dn-fgm{
+  transform-box:fill-box;transform-origin:50% 100%;
+  transition:transform .3s ease;
+}
+.is-active .dn-fgm{
+  transform:translate(var(--fx,0px),var(--fy,-16px)) scale(var(--fs,1.15)) rotate(var(--fr,0deg));
+  transition:transform .65s cubic-bezier(.3,1.9,.45,1) .1s;
+}
+
+/* starburst + shockwave behind the letter */
+.dn-star{transform-box:fill-box;transform-origin:center;transform:scale(.3) rotate(-30deg);opacity:0;
+  transition:transform .3s ease,opacity .2s}
+.is-active .dn-star{transform:scale(1) rotate(0);opacity:1;
+  transition:transform .55s cubic-bezier(.3,1.8,.5,1),opacity .15s}
+.dn-star path{transform-box:fill-box;transform-origin:center;fill:var(--accent);fill-opacity:.16;
+  stroke:var(--burst);stroke-opacity:.45;stroke-width:2}
+.is-active .dn-star path{animation:dn-spin 16s linear infinite}
+@keyframes dn-spin{to{transform:rotate(360deg)}}
+.dn-ring{fill:none;stroke:var(--burst);stroke-width:5;opacity:0;transform-box:fill-box;transform-origin:center}
+.is-active .dn-ring{animation:dn-ring .65s ease-out}
+@keyframes dn-ring{0%{opacity:.9;transform:scale(.4);stroke-width:12}100%{opacity:0;transform:scale(1.5);stroke-width:1}}
+
+/* burst marks */
+.dn-burst path{
+  fill:var(--burst);stroke:#000;stroke-width:1.5;stroke-linejoin:round;
+  transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);opacity:0;
+  transition:transform .18s ease,opacity .18s ease;
+}
+.is-active .dn-burst path{transform:scaleY(1);opacity:1;
+  transition:transform .45s cubic-bezier(.34,2,.64,1) .12s,opacity .1s .12s}
+.is-active .dn-burst g:nth-child(2) path{transition-delay:.18s}
+.is-active .dn-burst g:nth-child(3) path{transition-delay:.24s}
+.is-active .dn-burst{animation:dn-twitch 1.2s .8s ease-in-out infinite}
+@keyframes dn-twitch{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* sound-effect word */
+.dn-sfx text{
+  font-family:var(--font-bangers),Bangers,Impact,"Arial Black",sans-serif;font-size:34px;letter-spacing:1.5px;
+  fill:var(--burst);stroke:#000;stroke-width:7;stroke-linejoin:round;paint-order:stroke;
+}
+.dn-sfx > g{transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-25deg)}
+.is-active .dn-sfx{opacity:1}
+.is-active .dn-sfx > g{transform:scale(1) rotate(0);transition:transform .5s cubic-bezier(.3,2.2,.5,1) .22s}
+
+/* ---- per-letter micro animations (only while active) ---- */
+.dn-fx > *{transform-box:fill-box;transform-origin:center}
+.is-active .dn-note{animation:dn-float 1.8s ease-in infinite}
+.is-active .dn-note:nth-child(2){animation-delay:.6s}
+.is-active .dn-note:nth-child(3){animation-delay:1.2s}
+@keyframes dn-float{
+  0%{opacity:0;transform:translate(0,14px) scale(.6) rotate(-10deg)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translate(10px,-40px) scale(1.05) rotate(12deg)}
+}
+.dn-steam{transform-box:fill-box;transform-origin:50% 100%}
+.is-active .dn-steam{animation:dn-steam 1.6s ease-in-out infinite alternate}
+.is-active .dn-steam + .dn-steam{animation-delay:-.8s}
+@keyframes dn-steam{from{transform:skewX(-8deg) scaleY(.94)}to{transform:skewX(8deg) scaleY(1.06)}}
+.is-active .dn-bean{animation:dn-bean .9s cubic-bezier(.3,1.6,.5,1) both}
+.is-active .dn-bean:nth-child(2){animation-delay:.12s}
+.is-active .dn-bean:nth-child(3){animation-delay:.24s}
+@keyframes dn-bean{from{opacity:0;transform:translate(var(--bx),40px) scale(.2) rotate(-120deg)}to{opacity:1}}
+.is-active .dn-tok{animation:dn-tok 2.4s ease-in-out infinite}
+.is-active .dn-tok:nth-child(2){animation-delay:-.6s}
+.is-active .dn-tok:nth-child(3){animation-delay:-1.2s}
+.is-active .dn-tok:nth-child(4){animation-delay:-1.8s}
+@keyframes dn-tok{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+.is-active .dn-blink{animation:dn-blink .9s steps(1) infinite}
+@keyframes dn-blink{50%{opacity:0}}
+.is-active .dn-pulse{animation:dn-pulse 1.1s ease-in-out infinite alternate}
+@keyframes dn-pulse{from{opacity:.45;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
+.dn-pulse{transform-box:fill-box;transform-origin:center}
+.is-active .dn-flick{animation:dn-flick 1.1s ease-in-out infinite alternate}
+@keyframes dn-flick{from{opacity:.3;transform:scale(.85)}to{opacity:1;transform:scale(1.1)}}
+.is-active .dn-spark{animation:dn-spark 1.4s ease-in-out infinite}
+.is-active .dn-spark:nth-child(3){animation-delay:-.45s}
+.is-active .dn-spark:nth-child(4){animation-delay:-.9s}
+@keyframes dn-spark{0%,100%{transform:scale(.3) rotate(0);opacity:.2}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+.is-active .dn-flash{animation:dn-flash 2.4s .35s ease-out infinite}
+@keyframes dn-flash{0%{opacity:0;transform:scale(.2)}6%{opacity:1;transform:scale(1.25)}22%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
+.dn-flag{transform-box:fill-box;transform-origin:0 50%}
+.is-active .dn-flag{animation:dn-wave .5s ease-in-out infinite alternate}
+@keyframes dn-wave{from{transform:skewY(-8deg) scaleX(.9)}to{transform:skewY(8deg) scaleX(1.06)}}
+.is-active .dn-bird{animation:dn-bird 3s linear infinite}
+.is-active .dn-bird:nth-child(2){animation-delay:-1.5s}
+@keyframes dn-bird{0%{opacity:0;transform:translate(-30px,10px)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(40px,-12px)}}
+
+/* caption — what each letter means */
+.dn-caption{
+  max-width:1100px;margin:clamp(18px,3vw,36px) auto 0;text-align:center;min-height:3.4em;color:#8a8a8a;
+}
+.dn-cap-k{
+  display:inline-block;font-family:var(--font-bangers),Bangers,Impact,"Arial Black",sans-serif;
+  font-size:clamp(20px,2.4vw,30px);letter-spacing:2px;color:var(--cap,#5a5a5a);
+  text-shadow:2px 2px 0 #000;transition:color .3s;
+}
+.dn-cap-t{display:block;font-size:clamp(14px,1.5vw,18px);margin-top:4px;color:#bdbdbd}
+.dn-cap-k,.dn-cap-t{animation:dn-cap .45s cubic-bezier(.3,1.6,.5,1) both}
+.dn-cap-t{animation-delay:.05s}
+@keyframes dn-cap{from{opacity:0;transform:translateY(10px) scale(.92)}}
+
+@media (prefers-reduced-motion:reduce){
+  .dn-hero *{animation:none!important;transition-duration:.01s!important}
+}

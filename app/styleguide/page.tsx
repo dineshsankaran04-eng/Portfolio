@@ -6,7 +6,7 @@ import { Chip } from "@/components/ui/Chip";
 import { Card } from "@/components/ui/Card";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { Reveal } from "@/components/motion/Reveal";
-import { NameLettering } from "@/components/shared/name-lettering/NameLettering";
+import { DineshName } from "@/components/shared/dinesh-name/DineshName";
 
 /*
   STYLEGUIDE: the living design system. Every token and primitive, rendered with real code.
@@ -182,16 +182,9 @@ export default function StyleguidePage() {
           </div>
         </Block>
 
-        <Block title="Name lettering" intro="Drawn fully in code. Hover, tab to, or tap each letter. Words live in content/name.ts.">
-          <div className="grid gap-6 lg:grid-cols-2">
-            <div data-theme="ink" className="rounded-[var(--radius-card)] p-6">
-              <p className="mb-4 font-mono text-xs">tone=&quot;light&quot; (hero)</p>
-              <NameLettering tone="light" id="sg-light" />
-            </div>
-            <div className="rounded-[var(--radius-card)] bg-[#111] p-6 text-parchment-100">
-              <p className="mb-4 font-mono text-xs">tone=&quot;dark&quot; (board / footer)</p>
-              <NameLettering tone="dark" id="sg-dark" />
-            </div>
+        <Block title="DINESH name" intro="Dinesh's comic wordmark, drawn fully in code. Hover, Tab to, or tap a letter. Captions live in components/shared/dinesh-name/letters.ts.">
+          <div className="overflow-hidden rounded-[var(--radius-card)]">
+            <DineshName backdrop autoplay={false} idPrefix="sg-name" />
           </div>
         </Block>
 

@@ -5,16 +5,3 @@
   --works-board: var(--color-ink-950);
   --works-board-text: #f5c518; /* split-flap amber */
 }
-
-/* Concourse backdrop at the top of Works: matches the last frame of the hero, then fades into crimson */
-[data-section="works"] .works-concourse {
-  position: relative;
-  height: calc(100svh - 4rem);
-  min-height: 28rem;
-}
-[data-section="works"] .works-concourse::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 55%, var(--color-crimson-800) 100%);
-}

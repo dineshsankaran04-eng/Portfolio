@@ -35,34 +35,24 @@
 
 ## 4. Moment-by-moment spec
 
-### 4.1 Hero: layered entrance (GSAP) · R03
-- **Setup**: section is 100svh. On desktop it's **pinned** for ~150% of the viewport height of scroll.
-- **As the user scrolls** (progress 0 → 1):
+### 4.1 Hero: walk into the station (GSAP) · built 2 Dec
+- Full-screen, under a transparent navigation. Pinned for ~230% of the viewport height (170% on mobile), scrub 1.
+- **Phase 1, arrive (0 → 0.45):** waves, the name, the front clouds, mist and back clouds sink away (nearest first),
+  revealing an engraved forecourt. The character walks to the arch, shrinks to door height and steps in.
+- **Phase 2, enter (0.3 → 1):** a single camera push. Every camera layer scales around the **arch centre**,
+  with depth factors sky 0.22, station/forecourt 1, landmarks 1.12. The zoom is exponential, so it feels constant.
+  The concourse is always visible *through* the arch: a clip that follows the arch, with the concourse itself
+  scaling 0.42 → 1 for inner depth.
+- **Exit (0.88 → 1):** the bottom of the concourse fades to crimson, and Works continues below.
+- Positions live in `components/home/hero/hero.css` (16:9 desktop canvas, 9:16 mobile canvas, both "cover").
+- **Reduced motion:** no pin, a still composition.
 
-| Layer (back → front) | Movement |
-|---|---|
-| Red sky | barely moves (y +5%), slight scale 1 → 1.05 |
-| Back clouds | y +10%, drift outward |
-| Building (Chennai Central / fortress) | **scales up 1 → 1.35** (the "entrance expands" / walking toward it) |
-| Side landmarks (lighthouse, monument, palm) | scale up + drift outward left/right |
-| Mid clouds | y +25%, opacity to 0.6 |
-| Character | y +40%, slight scale, exits down |
-| Front waves | y +70%, exits down fast |
-| DINESH lettering | y +60%, fades by progress 0.6 |
-
-- **End state**: the camera has "walked into" the building, and the frame fills with red sky/building detail that colour-matches the top of Works, so the hand-off is seamless.
-- **Mobile**: no pin, 3 grouped layers (back / middle / front), shorter travel.
-- **Reduced motion**: static composition, normal scroll.
-- **Load-in** (first visit, ≤ 1.2s, R03): layers fade up from 8px stagger 80ms, back to front. Skipped on reduced motion, and never delays text.
-
-### 4.2 Hero: DINESH per-letter hover (Motion) · R03
-From `hero-name-hover-states.png`:
-- **Idle**: monochrome engraved lettering.
-- **Hover / focus a letter**: that letter swaps to its coloured version (D orange headphones, I purple coffee, N blue laptop, E yellow bulb, S pink camera, H teal mountain). Scale 1 → 1.08, rotate ±3°, the 3 small "pop" tick marks draw in (stroke animation, 200ms). Other letters stay idle.
-- **Leave**: back to idle at `dur-base`.
-- **Touch**: tap a letter to toggle it. Optionally, a slow auto-cycle through letters once on load to *teach* that they're interactive.
-- **Keyboard**: letters are focusable buttons with labels like "D: music". Each letter can show a tiny tooltip about that interest ("I live in headphones").
-- **Build note**: each letter = 2 SVGs (idle + colour), or 1 SVG with swappable fills. Needs 12 letter artworks.
+### 4.2 DINESH name · Dinesh's own component, ported 2 Dec
+- Source: `components/shared/dinesh-name/` (artwork in `letters.ts`, styles in `dinesh-name.css`).
+- Hover, focus or tap a letter: squash-and-stretch pop, the subject breaks out of the letter,
+  starburst + ring + sound-effect word, the neighbours dim and shift, and the caption swaps.
+- Autoplay pops each letter once when first seen (stops on interaction; off for reduced motion).
+- Hero: no backdrop, on the waves. Footer: full black comic backdrop.
 
 ### 4.3 Works: card fan (Motion) · basic R02, physics R03
 > Framing: **station concourse**. A split-flap departures board on top, ticket cards in hand. When the featured project changes, the board's letters flip (split-flap, ~40ms per character, staggered; reduced motion = instant).

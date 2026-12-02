@@ -3,19 +3,21 @@
   Every rule is scoped to [data-section="hero"], so nothing here can leak into other sections.
 
   The stage is a fixed-shape canvas (16:9 on desktop, 9:16 on mobile) that always COVERS the viewport,
-  like background-size: cover. Layers are placed in % of that canvas, so the composition holds on any screen.
-  To nudge a layer, change its left/bottom/width below.
+  like background-size: cover, anchored to the bottom. Layers are placed in % of that canvas,
+  so the composition holds on any screen. To nudge a layer, change its left/bottom/width below.
+  The navigation floats over the top of the hero (see components/layout/Navigation.tsx).
 */
 [data-section="hero"] {
-  --hero-h: calc(100svh - 4rem); /* viewport minus the sticky nav */
+  --hero-h: 100svh;
   background: var(--color-ink-900);
 }
 
 [data-section="hero"] .hero-viewport {
   position: relative;
   height: var(--hero-h);
-  min-height: 32rem;
+  min-height: 34rem;
   overflow: hidden;
+  background: var(--color-crimson-700);
 }
 
 [data-section="hero"] .hero-stage {
@@ -27,9 +29,14 @@
   aspect-ratio: 16 / 9;
 }
 
+/* Camera layers fill the stage so they all scale around the same point (set in JS) */
+[data-section="hero"] .hero-cam {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
 [data-section="hero"] .hero-l {
   position: absolute;
-  will-change: transform;
 }
 [data-section="hero"] .hero-img {
   display: block;
@@ -37,72 +44,155 @@
   height: auto;
 }
 
+/* The concourse behind the arch */
+[data-section="hero"] .hero-portal {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(50%);
+}
+[data-section="hero"] .hero-portal-img {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
 /* ---------- Desktop canvas (16:9) ---------- */
-[data-section="hero"] .hero-l-sky { inset: 0; }
+[data-section="hero"] .hero-l-sky { inset: -2%; }
 [data-section="hero"] .hero-l-anna { left: -2%; bottom: 25%; width: 31%; }
 [data-section="hero"] .hero-l-lighthouse { right: 0%; bottom: 23%; width: 15%; }
-[data-section="hero"] .hero-l-station {
-  left: 17%;
-  bottom: 24%;
-  width: 66%;
-  transform-origin: 50.25% 86.5%; /* centre of the entrance arch: the zoom target */
+[data-section="hero"] .hero-l-station { left: 17%; bottom: 24%; width: 66%; }
+[data-section="hero"] .hero-l-clouds-back { left: -6%; bottom: 15%; width: 112%; transform: scaleX(-1); }
+/* Mist: fills the space between the cloud banks and the waves so the red sky never shows through as a gap */
+[data-section="hero"] .hero-l-mist {
+  left: -10%;
+  right: -10%;
+  bottom: -2%;
+  height: 26%;
+  background: linear-gradient(to top, #10152b 0%, #2a2e44 22%, #cbbf9f 52%, #e9dcc0 72%, rgb(233 220 192 / 0) 100%);
 }
-[data-section="hero"] .hero-l-clouds { left: -8%; bottom: 3%; width: 116%; }
+[data-section="hero"] .hero-l-clouds-front { left: -8%; bottom: 2%; width: 116%; }
+/* Forecourt: a paved, engraved plaza from the station's base down; tucked 1% under the building */
+[data-section="hero"] .hero-l-forecourt {
+  left: -30%;
+  right: -30%;
+  top: 75%;
+  bottom: -40%;
+  background:
+    repeating-linear-gradient(-35deg, rgb(16 21 43 / 0.16) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(0deg, rgb(16 21 43 / 0.12) 0 1px, transparent 1px 22px),
+    linear-gradient(to bottom, #cdb88f, #a8916a 45%, #6b5b40);
+}
 [data-section="hero"] .hero-l-character {
   left: 50%;
-  bottom: 13%;
+  bottom: 12%;
   height: 52%;
   translate: -50% 0;
+  transform-origin: 50% 100%;
 }
 [data-section="hero"] .hero-l-character .hero-img { height: 100%; width: auto; }
-[data-section="hero"] .hero-l-waves { left: -4%; bottom: -4%; width: 108%; }
-[data-section="hero"] .hero-l-enter { inset: 0; opacity: 0; visibility: hidden; }
+[data-section="hero"] .hero-l-waves { left: -4%; bottom: -3%; width: 108%; }
 
-/* The concourse seen through the station's open arch (position measured from station.webp) */
-[data-section="hero"] .hero-arch-view {
-  position: absolute;
-  left: 44.9%;
-  top: 73%;
-  width: 10.7%;
-  height: 26.5%;
-}
-
-/* Solid navy under the waves so no gap shows when they move */
+/* Solid navy under the waves so nothing shows when they move */
 [data-section="hero"] .hero-ground {
   position: absolute;
   left: 0;
   right: 0;
   top: 96%;
-  height: 60%;
+  height: 80%;
   background: #10152b;
 }
 
+/* Exit gradient: concourse → crimson, matching the top of Works */
+[data-section="hero"] .hero-exit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 40%, var(--color-crimson-800) 100%);
+}
+
+/* Soft shade at the top so the navigation stays readable over the sky */
+[data-section="hero"] .hero-viewport::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 9rem;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(60 0 6 / 0.55), transparent);
+}
+
+/* ---------- The DINESH name sits on the waves ---------- */
 [data-section="hero"] .hero-name {
   position: absolute;
   left: 50%;
-  bottom: 1.5%;
-  width: min(46vw, 62vh * 1.9);
+  bottom: 0.5%;
+  width: min(52vw, 66svh * 2.2);
   translate: -50% 0;
   z-index: 5;
 }
-
-/* Caption + hint sit on busy waves, so they get a dark pill for legibility */
-[data-section="hero"] .nl-caption,
-[data-section="hero"] .hero-hint {
-  background: rgb(10 13 26 / 0.72);
-  backdrop-filter: blur(4px);
-  border-radius: 999px;
-  padding: 0.25rem 0.85rem;
-  color: var(--color-parchment-100);
+[data-section="hero"] .hero-name .dn-caption {
+  margin-top: 0.25rem;
+  min-height: 0;
+  display: inline-block;
+  width: auto;
+  position: relative;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.35rem 1rem 0.45rem;
+  border-radius: 1rem;
+  background: rgb(10 13 26 / 0.78);
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
 }
+[data-section="hero"] .hero-name .dn-cap-k { font-size: clamp(16px, 1.6vw, 22px); }
+[data-section="hero"] .hero-name .dn-cap-t { font-size: clamp(12px, 1.05vw, 15px); margin-top: 0; }
+/* a soft dark pool behind the word so the idle letters read against the waves */
+[data-section="hero"] .hero-name::before {
+  content: "";
+  position: absolute;
+  inset: 8% -6% 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 60%, rgb(10 13 26 / 0.7), transparent 70%);
+  pointer-events: none;
+}
+
 [data-section="hero"] .hero-hint {
   position: absolute;
   right: clamp(1rem, 4vw, 2.5rem);
-  bottom: 1.25rem;
+  bottom: 1.5rem;
   z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgb(10 13 26 / 0.78);
+  backdrop-filter: blur(6px);
   font-size: var(--text-label);
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: var(--color-parchment-100);
+}
+[data-section="hero"] .hero-hint-line {
+  display: block;
+  width: 1.5px;
+  height: 1rem;
+  background: var(--color-parchment-100);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-section="hero"] .hero-hint-line {
+    animation: hero-drip 1.6s var(--ease-ink) infinite;
+    transform-origin: top;
+  }
+  @keyframes hero-drip {
+    0% { transform: scaleY(0); opacity: 1; }
+    60% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
+  }
 }
 
 /* ---------- Mobile canvas (9:16) ---------- */
@@ -111,32 +201,27 @@
     width: max(100%, calc(var(--hero-h) * 9 / 16));
     aspect-ratio: 9 / 16;
   }
-  [data-section="hero"] .hero-l-anna { left: -24%; bottom: 27%; width: 62%; }
-  [data-section="hero"] .hero-l-lighthouse { right: -7%; bottom: 25%; width: 30%; }
-  [data-section="hero"] .hero-l-station { left: -25%; bottom: 31%; width: 150%; }
-  [data-section="hero"] .hero-l-clouds { left: -62%; bottom: 18%; width: 224%; }
-  [data-section="hero"] .hero-l-character { bottom: 14%; height: 36%; }
-  [data-section="hero"] .hero-l-waves { left: -75%; bottom: -1%; width: 250%; }
-  [data-section="hero"] .hero-name { width: 94vw; bottom: 2%; }
-  /* Caption + hint sit on busy waves, so they get a dark pill for legibility */
-[data-section="hero"] .nl-caption,
-[data-section="hero"] .hero-hint {
-  background: rgb(10 13 26 / 0.72);
-  backdrop-filter: blur(4px);
-  border-radius: 999px;
-  padding: 0.25rem 0.85rem;
-  color: var(--color-parchment-100);
-}
-[data-section="hero"] .hero-hint { display: none; }
+  [data-section="hero"] .hero-l-anna { left: -24%; bottom: 31%; width: 62%; }
+  [data-section="hero"] .hero-l-lighthouse { right: -7%; bottom: 30%; width: 30%; }
+  [data-section="hero"] .hero-l-station { left: -25%; bottom: 33%; width: 150%; }
+  [data-section="hero"] .hero-l-clouds-back { left: -50%; bottom: 26%; width: 200%; }
+  [data-section="hero"] .hero-l-mist { bottom: 4%; height: 30%; }
+  [data-section="hero"] .hero-l-clouds-front { left: -62%; bottom: 17%; width: 224%; }
+  [data-section="hero"] .hero-l-forecourt { top: 66%; }
+  [data-section="hero"] .hero-l-character { bottom: 16%; height: 36%; }
+  [data-section="hero"] .hero-l-waves { left: -75%; bottom: 3%; width: 250%; }
+  [data-section="hero"] .hero-name { width: 96vw; bottom: 1%; }
+  [data-section="hero"] .hero-name .dn-caption { white-space: normal; max-width: 90vw; }
+  [data-section="hero"] .hero-hint { display: none; }
 }
 
 /* ---------- Load-in: layers rise into place, back to front (CSS only, on the inner images) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   [data-section="hero"] .hero-img {
-    animation: hero-rise 900ms var(--ease-print) both;
-    animation-delay: calc(var(--i, 0) * 90ms + 100ms);
+    animation: hero-rise 1000ms var(--ease-print) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 120ms);
   }
   @keyframes hero-rise {
-    from { opacity: 0; transform: translateY(24px); }
+    from { opacity: 0; transform: translateY(28px); }
   }
 }

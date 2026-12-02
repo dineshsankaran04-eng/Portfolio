@@ -2,7 +2,7 @@ import { Section } from "@/components/shared/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { ContactLinks } from "@/components/shared/ContactLinks";
-import { NameLettering } from "@/components/shared/name-lettering/NameLettering";
+import { DineshName } from "@/components/shared/dinesh-name/DineshName";
 
 /*
   06 CLOSING: callback to the hero at dusk, contact form, links, and the DINESH name interaction as sign-off.
@@ -20,9 +20,7 @@ export function ClosingSection() {
         <Placeholder label="Contact form" note="Name, email, message → sent to your inbox (R02)" className="min-h-72" />
       </div>
       {/* Sign-off: the same DINESH interaction as the hero */}
-      <div className="content-max pb-16">
-        <NameLettering tone="dark" id="closing-name" className="mx-auto max-w-4xl" />
-      </div>
+      <DineshName backdrop idPrefix="closing-name" />
     </Section>
   );
 }
