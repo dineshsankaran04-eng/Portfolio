@@ -1,7 +1,313 @@
 /*
-  WORKS (station concourse): section-local styles. Scoped to [data-section="works"].
+  WORKS (wooden desk): section-local styles. Every rule is scoped to [data-section="works"].
+  The desk, card shapes and stamp are code-drawn (route 2 in the asset checklist), so they stay sharp at any size.
 */
 [data-section="works"] {
-  --works-board: var(--color-ink-950);
-  --works-board-text: #f5c518; /* split-flap amber */
+  --works-wood: #8a5530;
+  --works-wood-dark: #5c3317;
+  --works-wood-light: #b07443;
+  --works-skin: #f0c39b;
+  --works-skin-shade: #dfa57c;
+  --card-w: clamp(7.5rem, 5.4rem + 7vw, 11rem);
+  --fan-step: calc(var(--card-w) * 0.62);
+  --fan-lift: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  --fan-base: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); /* gap between the desk edge and the bottom of the cards */
+}
+
+/* ---------- The desk ---------- */
+[data-section="works"] .works-desk {
+  position: relative;
+  border-radius: clamp(1.25rem, 3vw, 2.75rem);
+  overflow: hidden;
+  padding: clamp(1rem, 3vw, 3rem) clamp(0.75rem, 3vw, 3rem) 0;
+  color: var(--color-parchment-50);
+  background-color: var(--works-wood);
+  /* Wood grain: long stretched noise (drawn in code, no image), plus light from the top-left and darker edges */
+  background-image:
+    radial-gradient(120% 90% at 30% 10%, color-mix(in oklab, var(--works-wood-light) 55%, transparent), transparent 60%),
+    radial-gradient(140% 120% at 50% 50%, transparent 55%, color-mix(in oklab, var(--works-wood-dark) 85%, transparent)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='600'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='0.0035 0.11' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 0.24  0 0 0 0 0.12  0 0 0 0 0.04  0 0 0 1.15 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>");
+  background-size: 100% 100%, 100% 100%, 900px 600px;
+  box-shadow:
+    inset 0 2px 0 color-mix(in oklab, var(--works-wood-light) 70%, transparent),
+    inset 0 -30px 60px rgb(0 0 0 / 0.25),
+    0 24px 60px rgb(0 0 0 / 0.35);
+}
+
+/* ---------- Print on the desk + arrows ---------- */
+[data-section="works"] .works-stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.25rem, 2vw, 2rem);
+}
+[data-section="works"] .works-print-slot {
+  display: grid;
+  justify-items: center;
+  min-height: 24rem;
+  align-items: center;
+}
+[data-section="works"] .works-print {
+  width: min(100%, 60rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  border-radius: 0.5rem;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.1),
+    0 18px 30px -8px rgb(0 0 0 / 0.45),
+    0 4px 10px rgb(0 0 0 / 0.25);
+}
+[data-section="works"] .works-print-photo {
+  position: relative;
+  min-height: 15rem;
+  border-radius: 0.3rem;
+  overflow: hidden;
+  outline: 1.5px solid var(--color-ink-900);
+  background: var(--color-ink-900);
+}
+[data-section="works"] .works-print-text {
+  padding: 0.5rem 0.75rem 0.75rem 0;
+  align-self: center;
+}
+[data-section="works"] .works-arrow {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  color: var(--color-ink-950);
+  transition: transform 150ms var(--ease-print), background-color 150ms;
+}
+[data-section="works"] .works-arrow:hover {
+  background: color-mix(in oklab, var(--color-parchment-50) 18%, transparent);
+}
+[data-section="works"] .works-arrow:active {
+  transform: scale(0.92);
+}
+[data-section="works"] .works-arrow:focus-visible {
+  outline-color: var(--color-parchment-50);
+}
+
+/* ---------- The hand of cards ---------- */
+[data-section="works"] .works-fan {
+  position: relative;
+  height: calc(var(--card-w) * 1.4 + var(--fan-lift) + var(--fan-base) + 1.5rem);
+  margin-top: clamp(1rem, 3vw, 2.5rem);
+  touch-action: pan-y; /* vertical swipes still scroll the page; sideways swipes move the cards */
+}
+[data-section="works"] .works-fan-track {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 140%;
+  cursor: grab;
+}
+[data-section="works"] .works-fan-track:active {
+  cursor: grabbing;
+}
+[data-section="works"] .works-fan-slot {
+  position: absolute;
+  left: 50%;
+  bottom: var(--fan-base);
+  width: var(--card-w);
+  transform-origin: 50% 120%;
+}
+[data-section="works"] .works-fan-slot[data-back] {
+  filter: brightness(0.82);
+}
+[data-section="works"] .works-fan-hit {
+  display: block;
+  width: 100%;
+  border-radius: 0.75rem;
+  cursor: inherit;
+  transition: transform 200ms var(--ease-print);
+}
+[data-section="works"] .works-fan-slot:not([data-selected]) .works-fan-hit:hover {
+  transform: translateY(-12px);
+}
+[data-section="works"] .works-fan-hit:focus-visible {
+  outline: 3px solid var(--color-parchment-50);
+  outline-offset: 4px;
+}
+[data-section="works"] .works-hand {
+  position: absolute;
+  left: 50%;
+  /* the thumb's tip just overlaps the bottom edge of the cards, so it never covers a card's name */
+  width: calc(var(--card-w) * 0.5);
+  bottom: calc(var(--fan-base) + 12px - var(--card-w) * 0.5625);
+  transform: translateX(-50%);
+  z-index: 20;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.3));
+}
+
+/* ---------- One playing card ---------- */
+[data-section="works"] .works-card {
+  position: relative;
+  aspect-ratio: 5 / 7;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.2),
+    0 10px 24px -6px rgb(0 0 0 / 0.5);
+  user-select: none;
+}
+[data-section="works"] .works-card-face {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 7% 7% 0;
+  background: var(--color-parchment-50);
+  border: 4px solid var(--card);
+  color: var(--color-ink-900);
+  overflow: hidden;
+}
+[data-section="works"] .works-card-corner {
+  position: absolute;
+  top: 5%;
+  left: 6%;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  color: var(--card);
+  z-index: 1;
+}
+[data-section="works"] .works-card-corner-flip {
+  top: auto;
+  left: auto;
+  bottom: calc(4% + 2.6rem);
+  right: 6%;
+  transform: rotate(180deg);
+}
+[data-section="works"] .works-card-rank {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(0.75rem, 0.6rem + 0.4vw, 1rem);
+  line-height: 1;
+}
+[data-section="works"] .works-card-suit {
+  width: clamp(0.7rem, 0.55rem + 0.4vw, 0.95rem);
+  height: auto;
+}
+[data-section="works"] .works-card-art {
+  position: relative;
+  margin: 20% 14% 22%;
+  border-radius: 0.4rem;
+  overflow: hidden;
+  outline: 1.5px solid var(--card);
+  outline-offset: 2px;
+  background: var(--card);
+}
+[data-section="works"] .works-card-band {
+  margin-inline: -8%;
+  padding: 0.45rem 0.6rem 0.55rem;
+  min-height: 2.6rem;
+  background: var(--card);
+  color: var(--color-parchment-50);
+  display: grid;
+  text-align: center;
+}
+[data-section="works"] .works-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.7rem, 0.55rem + 0.45vw, 0.95rem);
+  line-height: 1.1;
+}
+[data-section="works"] .works-card-cat {
+  font-size: clamp(0.55rem, 0.5rem + 0.2vw, 0.68rem);
+  opacity: 0.8;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+[data-section="works"] .works-card-back {
+  display: grid;
+  place-items: center;
+  border: 4px solid var(--color-parchment-50);
+  background-color: var(--color-crimson-700);
+  background-image:
+    repeating-linear-gradient(45deg, color-mix(in oklab, var(--color-parchment-50) 22%, transparent) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(-45deg, color-mix(in oklab, var(--color-parchment-50) 22%, transparent) 0 1px, transparent 1px 9px);
+}
+[data-section="works"] .works-card-monogram {
+  display: grid;
+  place-items: center;
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  border: 2px solid var(--color-parchment-50);
+  background: var(--color-crimson-700);
+  color: var(--color-parchment-50);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1rem, 0.7rem + 1vw, 1.75rem);
+}
+
+/* ---------- "Don't have time to read?" coaster ---------- */
+[data-section="works"] .works-stamp {
+  position: absolute;
+  right: clamp(1rem, 3vw, 3rem);
+  bottom: clamp(1.5rem, 3vw, 3rem);
+  z-index: 25;
+  width: 9.5rem;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  display: none; /* desktop only; smaller screens use the link inside the print */
+  place-content: center;
+  gap: 0.3rem;
+  padding: 1rem;
+  text-align: center;
+  color: var(--color-ink-900);
+  background: var(--color-parchment-100);
+  border: 2px dashed var(--color-crimson-700);
+  box-shadow:
+    0 0 0 6px var(--color-parchment-100),
+    0 10px 24px -6px rgb(0 0 0 / 0.5);
+  transform: rotate(-8deg);
+  transition: transform 200ms var(--ease-print);
+}
+[data-section="works"] .works-stamp:hover {
+  transform: rotate(-2deg) scale(1.04);
+}
+[data-section="works"] .works-stamp-small {
+  font-size: 0.72rem;
+  color: var(--color-sepia-700);
+}
+[data-section="works"] .works-stamp-big {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.1;
+  color: var(--color-crimson-700);
+}
+
+@media (min-width: 1024px) {
+  [data-section="works"] .works-stamp {
+    display: grid;
+  }
+  [data-section="works"] .works-print-short {
+    display: none;
+  }
+}
+
+/* ---------- Phones + small tablets ---------- */
+@media (max-width: 767px) {
+  [data-section="works"] .works-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-section="works"] .works-arrow {
+    display: none; /* on phones you swipe the hand or tap a card */
+  }
+  [data-section="works"] .works-print {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  [data-section="works"] .works-print-photo {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+  [data-section="works"] .works-print-text {
+    padding: 0 0.25rem 0.5rem;
+  }
+  [data-section="works"] .works-print-slot {
+    min-height: 0;
+  }
 }

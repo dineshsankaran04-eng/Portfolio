@@ -11,18 +11,39 @@ export type Img = {
   height: number;
 };
 
+export type CardSymbol = "coin" | "block"; // the product's "suit", drawn in code (components/home/works/CardSymbol.tsx)
+
 export type Project = {
   slug: string; // becomes the URL: /projects/<slug>
   title: string;
   category: string;
   tagline: string;
+  summary: string; // 2–3 lines on the desk thumbnail: the problem and what changed
   role: string;
   year?: string; // optional: never invented
-  cover?: Img;
-  cardImage?: Img;
+  cover?: Img; // the picture on the desk thumbnail
+  cardImage?: Img; // the picture in the middle of the playing card
+  symbol: CardSymbol; // corner "suit" of the playing card
+  cardColor: string; // the card's border + band colour, taken from the product's own branding
   isConceptual: boolean; // true → outcomes are "intended", never "results"
   nda?: boolean;
   order: number;
+};
+
+/* CASE STUDY: one long version + one short "conscious version". Each is a list of blocks. */
+export type CaseBlock = {
+  heading?: string;
+  body?: string[]; // paragraphs; **bold** is supported
+  list?: string[];
+  image?: Img;
+  quote?: string;
+};
+
+export type CaseStudy = {
+  slug: string; // must match a project slug
+  readMinutes: { full: number; short: number };
+  full: CaseBlock[];
+  short: CaseBlock[];
 };
 
 export type Decision = {

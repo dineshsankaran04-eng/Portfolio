@@ -109,6 +109,8 @@ Midjourney: `--ar 3:1`
 
 ### W1 · Works concourse (seen through the entrance)
 
+> ⚠️ **Dropped 2 Dec**: Works is now a wooden desk, and the hero hands off with a card flying into the hand. Kept here for reference only; the hero still shows this through the arch until the exit is reworked.
+
 ```
 The grand interior concourse of a historic Indian railway station, viewed from the entrance looking in, tall arched iron-and-glass roof, long platforms receding into the distance, a large empty rectangular board hanging high in the centre where a departures board would be, warm light falling through the roof, very few people as small silhouettes. Vintage copperplate engraving illustration, fine cross-hatching and etched line work, printmaking texture, limited palette of vivid crimson red (#F0051A), warm parchment cream (#F8E6C8) and deep navy ink (#10152B), high detail, editorial poster art, no text, no watermark, no signature. Keep the lower third calm and uncluttered.
 ```

@@ -55,8 +55,8 @@ The board images are **direction**, not final art. We build on top of them. Crop
 
 | # | Section | Direction |
 |---|---|---|
-| 01 | **Hero** | Chennai Central + other Chennai monuments (lighthouse, Marina landmarks), engraved clouds, rolling waves at the bottom, DINESH lettering. **On scroll the entrance expands and we "enter" into Works** (layered parallax). |
-| 02 | **Works** | **Card-in-hand stays.** Top = a **scrollable list of works** (featured project). Bottom = a hand holding project cards. ✅ **Framing chosen: the station concourse.** A split-flap *departures board* is the scrollable works list, and the hand holds project cards styled as *train tickets*. It continues the hero's "entering the station" and links to the ticket references. |
+| 01 | **Hero** | Chennai Central + other Chennai monuments (lighthouse, Marina landmarks), engraved clouds, rolling waves at the bottom, DINESH lettering. **On scroll the entrance expands and we "enter" the station** (layered parallax). **Hand-off to Works (option B, 2 Dec):** a card flies out of the scene, flips and lands in the hand on the desk; that card is project 01. |
+| 02 | **Works** | ✅ **Framing chosen (2 Dec, replaces the station concourse): the wooden desk** from the board reference. A hand at the bottom holds the projects as **playing cards** (each face designed for its product: corner rank + product symbol, centre illustration, name band; shared card back). In front of the hand, the selected project's **thumbnail lies on the desk**: an explainer illustration + title, role and a 2–3 line explanation, with "Read the case study" and "Read the conscious version". ← → arrows either side. "Don't have time to read?" as a round stamp on the desk. |
 | 03 | **Decisions** | As in the brief: crimson background, parchment cards, "WHY I DID THIS". No board reference yet, so Claude proposes a layout when we reach it. |
 | 04 | **Museum of Exploration** | **Stacked cards** on crimson (the framed-card wall reference). **On hover a card's info panel appears to its right**, like the collectible-card reference on the board. |
 | 05 | **Short About** | Follows the About intro reference (photo left, DINESH., "A UX Designer & *Product Builder.*", chips, two CTAs). |
@@ -120,10 +120,9 @@ Full detail in [DEVELOPMENT_ROADMAP.md](./DEVELOPMENT_ROADMAP.md).
 
 ## 8. Open questions
 
-Resolved: Works framing (station concourse), hero scene (Chennai Central + monuments), Explorations layout (stacked cards, info on hover), About page (as board), footer (contact form + name interaction).
+Resolved: Works framing (wooden desk + hand of playing cards; station concourse dropped 2 Dec), launch projects (Decathlon gamification + Block, neither is Syncfusion work, so no NDA), hero scene (Chennai Central + monuments), Explorations layout (stacked cards, info on hover), About page (as board), footer (contact form + name interaction).
 
 Still open (full list in [CONTENT_AND_ASSET_CHECKLIST.md](./CONTENT_AND_ASSET_CHECKLIST.md#open-questions)):
-- **Q2** Which 2 projects launch first, and what can be shown under NDA?
 - **Q7** Domain name.
 - **Q10** OK to create the private GitHub repo?
 - **Fonts**: the foundation uses the recommended Fraunces + Inter. Swapping later is a one-line change.
@@ -135,4 +134,4 @@ Still open (full list in [CONTENT_AND_ASSET_CHECKLIST.md](./CONTENT_AND_ASSET_CH
 - [x] **Dinesh approved starting the foundation (R01)**
 - [ ] Fonts confirmed (using recommendation meanwhile)
 - [ ] GitHub repo: go-ahead to create it
-- [ ] Before R02: Q2 (launch projects) and Q7 (domain) answered
+- [ ] Before R02: Q7 (domain) answered

@@ -52,8 +52,7 @@ components/
       (name uses shared/NameLettering)
     WorksSection.tsx
     works/
-      WorksList.tsx          Scrollable works list at the top (e.g. departures board)
-      FeaturedProject.tsx    The selected project's panel
+      FeaturedProject.tsx    The thumbnail on the desk (explainer illustration + summary + CTAs)
       CardFan.tsx            The hand of cards (drag/physics in R03)
       ProjectCard.tsx
       ConsciousToggle.tsx    "Don't have time to read?" button
@@ -90,8 +89,7 @@ content/                     ✏️ renamed from "data" (it's editorial content,
   site.ts                    Name, role, email, socials, resume path, SEO defaults
   projects.ts                Project metadata (title, slug, tagline, cover, tags, year, isConceptual)
   projects/
-    <slug>.mdx               ➕ Full case study
-    <slug>.short.mdx         ➕ The "conscious version"
+    (case-studies.ts)        Full + "conscious" versions as content blocks (MDX not added yet: no new dependency needed)
   decisions.ts
   explorations.ts
   journey.ts
@@ -123,8 +121,10 @@ type Project = {
   tagline: string;           // 1-line intro for the card
   year?: string;             // optional: never invented
   role: string;
-  cover: Img;                // featured panel image
-  cardImage: Img;            // the playing-card face
+  cover: Img;                // explainer illustration on the desk thumbnail
+  summary: string;           // 2–3 lines: the problem and what changed
+  cardImage: Img;            // centre illustration on the playing-card face
+  cardSymbol: Img;           // product-specific "suit" symbol for the card corners
   isConceptual: boolean;     // if true, outcomes are labelled "intended", never "results"
   nda?: boolean;             // shows a "details limited by NDA" note
   order: number;

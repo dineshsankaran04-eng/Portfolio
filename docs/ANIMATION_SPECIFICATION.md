@@ -43,7 +43,7 @@
   with depth factors sky 0.22, station/forecourt 1, landmarks 1.12. The zoom is exponential, so it feels constant.
   The concourse is always visible *through* the arch: a clip that follows the arch, with the concourse itself
   scaling 0.42 → 1 for inner depth.
-- **Exit (0.88 → 1):** the bottom of the concourse fades to crimson, and Works continues below.
+- **Exit (0.88 → 1):** ⚠️ to be reworked for the desk direction (option B, 2 Dec): one card flies out of the scene, flips over and lands in the hand on the Works desk; it is project 01, so it is also the first featured project. Mobile + reduced motion: simple fade. Previously the concourse faded to crimson.
 - Positions live in `components/home/hero/hero.css` (16:9 desktop canvas, 9:16 mobile canvas, both "cover").
 - **Reduced motion:** no pin, a still composition.
 
@@ -55,8 +55,8 @@
 - Hero: no backdrop, on the waves. Footer: full black comic backdrop.
 
 ### 4.3 Works: card fan (Motion) · basic R02, physics R03
-> Framing: **station concourse**. A split-flap departures board on top, ticket cards in hand. When the featured project changes, the board's letters flip (split-flap, ~40ms per character, staggered; reduced motion = instant).
-- **Works list (top)**: scrollable list of all works. Selecting an item there or a card in the hand changes the featured project; both stay in sync.
+> Framing (2 Dec): **wooden desk**. A hand holds the projects as playing cards; the selected project's thumbnail lies on the desk in front of it. When the featured project changes, the old thumbnail slides off the desk and the new one is set down (`dur-slow`, `ease-print`; reduced motion = crossfade).
+- **Open**: clicking/tapping the already-selected card opens its case study (as does the thumbnail's button).
 - **Layout**: cards in an arc, each rotated around a pivot below the hand (−24° … +24°). The selected card is lifted (y −40px, rotate 0, scale 1.1, full colour), and the others are dimmed slightly.
 - **Select (click/tap/Enter)**: the selected card springs up (`spring-card`), the previous one returns to the fan, and the featured panel crossfades + slides (`dur-slow`) to the new project.
 - **Arrows / ← → keys**: same as selecting the next or previous card. Wraps around.
@@ -65,7 +65,8 @@
   - Release: velocity decides how many cards to skip (fast flick = 2–3, slow = 1), then springs to settle.
   - While dragging, cards rotate slightly in the direction of movement (±4°) and "catch up" with a small delay, which reads as inertia.
 - **Hover** (desktop): non-selected card peeks up 12px.
-- **Mobile**: fan flattens into a horizontal swipe row with scroll-snap. Physics is reduced to snap + subtle rotate.
+- **Mobile**: the same hand, with smaller cards. Swipe sideways (vertical swipes still scroll the page) or tap a card; arrows are hidden. The print stacks: picture on top, text below.
+- **Built (2 Dec)**: layout, click/arrows/keys and the drag + tilt are in. Empty spots in the hand show card backs. The hand is a code-drawn thumb until the illustration (W10) arrives.
 - **Reduced motion**: instant swaps, crossfade only.
 - **R02 version**: same layout, click + arrows, CSS transitions only. Physics is added in R03 without changing the layout.
 

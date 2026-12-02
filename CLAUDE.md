@@ -6,7 +6,7 @@ Standing rules for Claude when working in this repo. Read this first, every sess
 Dinesh is a UX designer, not an experienced developer. Explain technical decisions in plain language, in terms of *why*. Prefer Figma analogies. Never hand over a big block of code without saying what it does and where it lives.
 
 ## Current phase
-**R01 FOUNDATION.** Approved by Dinesh on 2 Dec 2026. Sections are shells with labelled placeholders.
+**R02 in progress.** Foundation approved 2 Dec 2026. Works (wooden desk + hand of cards) and the case study pages are built; other sections are still shells.
 Build one section at a time, only when Dinesh asks for it. Hero is built (R03 level) and the DINESH name is Dinesh's own component, so keep its artwork as-is. (Update this line when the phase changes: `R01 → R02 …`)
 Also read `AGENTS.md`: this Next.js version has its own docs in `node_modules/next/dist/docs/`. Check them before using an API.
 

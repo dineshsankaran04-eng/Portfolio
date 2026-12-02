@@ -52,18 +52,18 @@ Claude can't paint raster illustrations. It *can* write code that draws, edit an
 | H1 | 🔴 Final hero illustration, desktop (landscape) + mobile (portrait). Flattened is fine for R02 | |
 | H2 | 🔴 DINESH lettering, idle version (SVG/PNG) | |
 
-**Works & case studies (×2 minimum)**, per project:
+**Works & case studies (×2 minimum)**, per project. Launching with **Decathlon gamification** and **Block** (neither is Syncfusion work):
 | # | Item | Status |
 |---|---|---|
-| W1 | 🔴 Title, category, your role, 1-line tagline | |
-| W2 | 🔴 Cover image (featured panel) + card face image | |
+| W1 | 🔴 Title, category, your role, 1-line tagline, 2–3 line explanation for the desk thumbnail | |
+| W2 | 🔴 Explainer illustration (desk thumbnail) + playing-card centre illustration + product symbol for the card corners | |
 | W3 | 🔴 Full case study write-up: problem, process, key decisions, solution, outcome | |
 | W4 | 🔴 "Conscious version": ~150–250 words + 3–4 images | |
 | W5 | 🔴 Real screenshots (process + final) | |
-| W6 | 🔴 NDA check: what can you show from Syncfusion work? | |
+| W6 | ✅ NDA check: not needed, neither launch project is Syncfusion work | ✅ |
 | W7 | 🟡 Year (only if you want it shown) | |
 | W8 | 🟡 Concept or shipped? (affects how outcomes are worded) | |
-| W9 | 🟡 Concourse backdrop (station interior, engraved style): route 1, Claude writes the prompt. Departures board + tickets are code-drawn (route 2) | |
+| W9 | 🟡 Wooden desk surface (route 1 or a photo texture) + shared card-back design. Replaces the concourse backdrop | |
 | W10 | 🟡 Hand illustration holding the cards (route 1: Claude writes the prompt) | |
 
 **Decisions (3–5 to start)**, per decision:
@@ -116,8 +116,8 @@ Claude can't paint raster illustrations. It *can* write code that draws, edit an
 
 Answer whenever you can. 🔴 = blocks R01/R02.
 
-1. ✅ **Hero**: Chennai Central + monuments + waves + name, entrance expands into Works. ✅ **Works framing**: station concourse (departures board + ticket cards).
-2. 🔴 **Launch projects.** Which 2 case studies first, and are they Syncfusion (NDA) or personal/concept?
+1. ✅ **Hero**: Chennai Central + monuments + waves + name, entrance expands into Works. ✅ **Works framing**: wooden desk, hand of playing cards, project thumbnail on the desk (station concourse dropped 2 Dec). Hero hand-off = option B (card flies into the hand).
+2. ✅ **Launch projects**: Decathlon gamification + Block. Neither is Syncfusion work, so no NDA limits. Still to confirm: concept or shipped (W8).
 3. 🟡 **Decisions reference.** No sketch on the board yet. Do you have one, or should I propose a layout from the brief for your review?
 4. ✅ Section title "Museum of Exploration", nav label "Explorations" (assumed; say if not).
 5. ✅ Closing = hero callback + **contact form** + DINESH name interaction.
