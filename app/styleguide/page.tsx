@@ -6,6 +6,7 @@ import { Chip } from "@/components/ui/Chip";
 import { Card } from "@/components/ui/Card";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { Reveal } from "@/components/motion/Reveal";
+import { NameLettering } from "@/components/shared/name-lettering/NameLettering";
 
 /*
   STYLEGUIDE: the living design system. Every token and primitive, rendered with real code.
@@ -178,6 +179,19 @@ export default function StyleguidePage() {
               <p className="mt-2 text-fg-muted">Parchment surface, ink hairline, paper grain.</p>
             </Card>
             <Placeholder label="Placeholder" note="Stands in for artwork until the real asset arrives" className="min-h-40" />
+          </div>
+        </Block>
+
+        <Block title="Name lettering" intro="Drawn fully in code. Hover, tab to, or tap each letter. Words live in content/name.ts.">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div data-theme="ink" className="rounded-[var(--radius-card)] p-6">
+              <p className="mb-4 font-mono text-xs">tone=&quot;light&quot; (hero)</p>
+              <NameLettering tone="light" id="sg-light" />
+            </div>
+            <div className="rounded-[var(--radius-card)] bg-[#111] p-6 text-parchment-100">
+              <p className="mb-4 font-mono text-xs">tone=&quot;dark&quot; (board / footer)</p>
+              <NameLettering tone="dark" id="sg-dark" />
+            </div>
           </div>
         </Block>
 

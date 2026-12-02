@@ -1,6 +1,8 @@
 import { Section } from "@/components/shared/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import Image from "next/image";
 import { Placeholder } from "@/components/ui/Placeholder";
+import concourse from "@/assets/illustrations/works/concourse.webp";
 import "./works.css";
 
 /*
@@ -12,7 +14,11 @@ import "./works.css";
 export function WorksSection() {
   return (
     <Section id="works" name="works" theme="crimson">
-      <div className="content-max section-pad">
+      {/* The concourse the hero zooms into, so the hand-off is seamless */}
+      <div className="works-concourse" aria-hidden>
+        <Image src={concourse} alt="" fill quality={75} sizes="100vw" className="object-cover" />
+      </div>
+      <div className="content-max section-pad relative">
         <Eyebrow>Selected works</Eyebrow>
         <h2 className="mt-4 text-display">Departures.</h2>
         <div className="mt-10 grid gap-6">

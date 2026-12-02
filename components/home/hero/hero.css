@@ -1,10 +1,142 @@
 /*
   HERO: section-local styles (the "free zone").
-  Every rule starts with [data-section="hero"], so nothing here can leak into other sections.
-  Local tokens (--hero-*) can drift from the core palette for this section only.
+  Every rule is scoped to [data-section="hero"], so nothing here can leak into other sections.
+
+  The stage is a fixed-shape canvas (16:9 on desktop, 9:16 on mobile) that always COVERS the viewport,
+  like background-size: cover. Layers are placed in % of that canvas, so the composition holds on any screen.
+  To nudge a layer, change its left/bottom/width below.
 */
 [data-section="hero"] {
-  --hero-sky: var(--color-crimson-500);
-  --hero-base: var(--color-ink-900);
-  background: linear-gradient(to bottom, var(--hero-sky) 0 50%, var(--hero-base) 100%);
+  --hero-h: calc(100svh - 4rem); /* viewport minus the sticky nav */
+  background: var(--color-ink-900);
+}
+
+[data-section="hero"] .hero-viewport {
+  position: relative;
+  height: var(--hero-h);
+  min-height: 32rem;
+  overflow: hidden;
+}
+
+[data-section="hero"] .hero-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  width: max(100%, calc(var(--hero-h) * 16 / 9));
+  aspect-ratio: 16 / 9;
+}
+
+[data-section="hero"] .hero-l {
+  position: absolute;
+  will-change: transform;
+}
+[data-section="hero"] .hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Desktop canvas (16:9) ---------- */
+[data-section="hero"] .hero-l-sky { inset: 0; }
+[data-section="hero"] .hero-l-anna { left: -2%; bottom: 25%; width: 31%; }
+[data-section="hero"] .hero-l-lighthouse { right: 0%; bottom: 23%; width: 15%; }
+[data-section="hero"] .hero-l-station {
+  left: 17%;
+  bottom: 24%;
+  width: 66%;
+  transform-origin: 50.25% 86.5%; /* centre of the entrance arch: the zoom target */
+}
+[data-section="hero"] .hero-l-clouds { left: -8%; bottom: 3%; width: 116%; }
+[data-section="hero"] .hero-l-character {
+  left: 50%;
+  bottom: 13%;
+  height: 52%;
+  translate: -50% 0;
+}
+[data-section="hero"] .hero-l-character .hero-img { height: 100%; width: auto; }
+[data-section="hero"] .hero-l-waves { left: -4%; bottom: -4%; width: 108%; }
+[data-section="hero"] .hero-l-enter { inset: 0; opacity: 0; visibility: hidden; }
+
+/* The concourse seen through the station's open arch (position measured from station.webp) */
+[data-section="hero"] .hero-arch-view {
+  position: absolute;
+  left: 44.9%;
+  top: 73%;
+  width: 10.7%;
+  height: 26.5%;
+}
+
+/* Solid navy under the waves so no gap shows when they move */
+[data-section="hero"] .hero-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 96%;
+  height: 60%;
+  background: #10152b;
+}
+
+[data-section="hero"] .hero-name {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5%;
+  width: min(46vw, 62vh * 1.9);
+  translate: -50% 0;
+  z-index: 5;
+}
+
+/* Caption + hint sit on busy waves, so they get a dark pill for legibility */
+[data-section="hero"] .nl-caption,
+[data-section="hero"] .hero-hint {
+  background: rgb(10 13 26 / 0.72);
+  backdrop-filter: blur(4px);
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+  color: var(--color-parchment-100);
+}
+[data-section="hero"] .hero-hint {
+  position: absolute;
+  right: clamp(1rem, 4vw, 2.5rem);
+  bottom: 1.25rem;
+  z-index: 5;
+  font-size: var(--text-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- Mobile canvas (9:16) ---------- */
+@media (max-width: 767px) {
+  [data-section="hero"] .hero-stage {
+    width: max(100%, calc(var(--hero-h) * 9 / 16));
+    aspect-ratio: 9 / 16;
+  }
+  [data-section="hero"] .hero-l-anna { left: -24%; bottom: 27%; width: 62%; }
+  [data-section="hero"] .hero-l-lighthouse { right: -7%; bottom: 25%; width: 30%; }
+  [data-section="hero"] .hero-l-station { left: -25%; bottom: 31%; width: 150%; }
+  [data-section="hero"] .hero-l-clouds { left: -62%; bottom: 18%; width: 224%; }
+  [data-section="hero"] .hero-l-character { bottom: 14%; height: 36%; }
+  [data-section="hero"] .hero-l-waves { left: -75%; bottom: -1%; width: 250%; }
+  [data-section="hero"] .hero-name { width: 94vw; bottom: 2%; }
+  /* Caption + hint sit on busy waves, so they get a dark pill for legibility */
+[data-section="hero"] .nl-caption,
+[data-section="hero"] .hero-hint {
+  background: rgb(10 13 26 / 0.72);
+  backdrop-filter: blur(4px);
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+  color: var(--color-parchment-100);
+}
+[data-section="hero"] .hero-hint { display: none; }
+}
+
+/* ---------- Load-in: layers rise into place, back to front (CSS only, on the inner images) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-section="hero"] .hero-img {
+    animation: hero-rise 900ms var(--ease-print) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 100ms);
+  }
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(24px); }
+  }
 }

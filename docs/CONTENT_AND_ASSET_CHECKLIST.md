@@ -89,8 +89,8 @@ Claude can't paint raster illustrations. It *can* write code that draws, edit an
 
 | # | Item | Status |
 |---|---|---|
-| A1 | 🔴 **Hero as separate layers**: sky, back clouds, building, left landmarks, right landmarks, mid clouds, character, front waves. Each a transparent PNG with bleed. *(If the art is AI-generated as one flat image, it will need to be split and repainted in Photoshop. This is the single biggest asset task. Tell me if you'd like a step-by-step guide.)* | |
-| A2 | 🔴 **DINESH letters**: 6 idle + 6 coloured versions, each letter as its own file (SVG ideal) | |
+| A1 | ✅ Received 2 Dec (1672px: an upscaled 2× set would sharpen large screens). **Hero as separate layers**: sky, back clouds, building, left landmarks, right landmarks, mid clouds, character, front waves. Each a transparent PNG with bleed. *(If the art is AI-generated as one flat image, it will need to be split and repainted in Photoshop. This is the single biggest asset task. Tell me if you'd like a step-by-step guide.)* | |
+| A2 | ✅ Built fully in code (`components/shared/name-lettering`), no files needed. Letter lines to rewrite in `content/name.ts` | |
 | A3 | 🔴 Closing scene art: dusk/night version of the hero, also layered | |
 | A4 | 🔴 Explorations: 4–8 items, each with title, type, 1-line blurb, thumbnail, link/video | |
 | A5 | 🟡 Ticket card design details for contact (or let Claude design from the references) | |
