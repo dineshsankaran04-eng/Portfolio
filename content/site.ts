@@ -29,9 +29,21 @@ export const homeSections = [
   { id: "contact", label: "Contact" },
 ] as const;
 
-export const navLinks = [
-  { href: "/#works", label: "Works" },
-  { href: "/#decisions", label: "Decisions" },
-  { href: "/#explorations", label: "Explorations" },
-  { href: "/about", label: "About" },
-] as const;
+/* The shareable one-page preview (scripts/build-preview.sh) can only link within the homepage. */
+export const isPreview = process.env.NEXT_PUBLIC_PREVIEW === "1";
+
+export const navLinks: { href: string; label: string }[] = isPreview
+  ? [
+      { href: "#works", label: "Works" },
+      { href: "#decisions", label: "Decisions" },
+      { href: "#explorations", label: "Explorations" },
+      { href: "#about", label: "About" },
+    ]
+  : [
+      { href: "/#works", label: "Works" },
+      { href: "/#decisions", label: "Decisions" },
+      { href: "/#explorations", label: "Explorations" },
+      { href: "/about", label: "About" },
+    ];
+
+export const contactHref = isPreview ? "#contact" : "/#contact";

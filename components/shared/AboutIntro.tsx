@@ -3,7 +3,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Chip } from "@/components/ui/Chip";
 import { Button, ArrowUpRight, ArrowDown } from "@/components/ui/Button";
 import { Placeholder } from "@/components/ui/Placeholder";
-import { site } from "@/content/site";
+import { isPreview, site } from "@/content/site";
 
 /*
   ABOUT INTRO: shared by the homepage preview (05) AND the About page intro, so both always match.
@@ -41,7 +41,7 @@ export function AboutIntro({ variant = "preview" }: { variant?: "preview" | "pag
               ))}
             </ul>
             <div className="flex flex-wrap gap-3">
-              {variant === "preview" && (
+              {variant === "preview" && !isPreview && (
                 <Button href="/about" icon={<ArrowUpRight />}>
                   Know more about me
                 </Button>

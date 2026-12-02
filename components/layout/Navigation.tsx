@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { navLinks, site } from "@/content/site";
+import { contactHref, isPreview, navLinks, site } from "@/content/site";
 import { cn } from "@/components/ui/cn";
 import { duration, ease } from "@/components/motion/tokens";
 
@@ -20,7 +20,7 @@ export function Navigation() {
   const [open, setOpen] = useState(false);
   const [overHero, setOverHero] = useState(true);
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isHome = pathname === "/" || isPreview;
 
   useEffect(() => {
     if (!isHome) return;
@@ -57,7 +57,7 @@ export function Navigation() {
         )}
       >
         <nav aria-label="Main" className="content-max flex h-16 items-center justify-between md:h-20">
-          <Link href="/" className="group flex items-center gap-3" aria-label={`${site.fullName}, home`}>
+          <Link href={isPreview ? "#hero" : "/"} className="group flex items-center gap-3" aria-label={`${site.fullName}, home`}>
             <span
               aria-hidden
               className="flex size-10 items-center justify-center rounded-full border-2 border-parchment-50 bg-parchment-50 font-display text-xl font-bold text-crimson-800 transition-transform duration-300 group-hover:-rotate-6 md:size-12 md:text-2xl"
@@ -90,7 +90,7 @@ export function Navigation() {
             })}
             <li className="ml-2">
               <Link
-                href="/#contact"
+                href={contactHref}
                 className="rounded-full border-[1.5px] border-parchment-50 px-4 py-2 text-label font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-parchment-50 hover:text-crimson-800"
               >
                 Let&apos;s talk
@@ -127,7 +127,7 @@ export function Navigation() {
             transition={{ duration: duration.base, ease: ease.print }}
           >
             <ul className="content-max relative z-[2] flex flex-col gap-2 pt-10">
-              {[...navLinks, { href: "/#contact", label: "Let's talk" }].map((l) => (
+              {[...navLinks, { href: contactHref, label: "Let's talk" }].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} onClick={() => setOpen(false)} className="block py-2 font-display text-display">
                     {l.label}
