@@ -19,12 +19,11 @@ export const projects: Project[] = [
       "People loved Decathlon's runs and stores, but the app felt purely transactional. I designed DecaHub: running challenges that earn DecaCoins, three membership tiers with rising rewards, and a reset every quarter to keep people coming back.",
     role: "UX/UI designer · solo, self-initiated",
     cover: img(
-      "decathlon-gamification/cover.webp",
-      1814,
-      625,
-      "Campaign banner: a runner holding the Decathlon app, with DecaCoins and the three reward club cards around him.",
+      "decathlon-gamification/screens.webp",
+      1560,
+      840,
+      "Three redesigned screens: running stats, the new homepage with the Compete, Collect, Climb banner, and DecaHub with the progress card and challenges.",
     ),
-    cardImage: img("decathlon-gamification/card.webp", 480, 610, "A runner mid-stride holding the app's run tracker."),
     illustration: img(
       "decathlon-gamification/illustration.webp",
       1355,
@@ -45,7 +44,6 @@ export const projects: Project[] = [
       "People with irregular schedules or frequent travel pay for gym memberships they barely use. Block lets them find a nearby gym, see live availability and price, and book one session at a time, with no subscription.",
     role: "UX/UI designer · solo, self-initiated",
     cover: img("block/cover.webp", 801, 435, "The Block wordmark behind three phones: gym search, splash screen and a gym listing."),
-    cardImage: img("block/card.webp", 400, 275, "Three Block app screens: search, splash and a gym listing."),
     illustration: img(
       "block/illustration.webp",
       1484,

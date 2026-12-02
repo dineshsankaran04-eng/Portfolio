@@ -5,7 +5,7 @@ import { CardSymbol } from "./CardSymbol";
 /*
   PROJECT CARD: one playing card in the hand.
   Anatomy (like a Figma component): corner rank + product symbol (top-left, and upside-down bottom-right),
-  a framed picture in the middle, and a coloured name band. The colour comes from the project's cardColor.
+  the project illustration in the middle, and a coloured name band. The colour comes from the project's cardColor.
 */
 export function ProjectCard({ project, rank }: { project: Project; rank: number }) {
   const num = String(rank).padStart(2, "0");
@@ -22,8 +22,8 @@ export function ProjectCard({ project, rank }: { project: Project; rank: number 
         {corner}
       </div>
       <div className="works-card-art">
-        {project.cardImage && (
-          <Image src={project.cardImage.src} alt="" fill sizes="200px" quality={85} className="object-cover" draggable={false} />
+        {project.illustration && (
+          <Image src={project.illustration.src} alt="" fill sizes="220px" quality={85} className="object-contain" draggable={false} />
         )}
       </div>
       <div className="works-card-band">

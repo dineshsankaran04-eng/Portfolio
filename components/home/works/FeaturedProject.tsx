@@ -9,9 +9,9 @@ import { caseHref } from "@/content/site";
 
 /*
   FEATURED PROJECT: the print lying on the desk for the selected card.
-  Layout follows Dinesh's thumbnail reference: a rich illustration on the left, a big red title on the right,
+  Layout follows Dinesh's thumbnail reference: real app mockups on the left, a big red title on the right,
   a thin details line under it, then the short explanation and the buttons. Sparkle doodles sit on the cream paper.
-  Until a project has its illustration (content: illustration), its cover image stands in, framed like a photo.
+  (The illustrations live on the playing cards in the hand.)
   When the card changes, the old print slides off the desk and the new one is set down. Reduced motion → crossfade.
 */
 export function FeaturedProject({ project, readMinutes }: { project: Project; readMinutes?: number }) {
@@ -23,7 +23,7 @@ export function FeaturedProject({ project, readMinutes }: { project: Project; re
         animate: { opacity: 1, y: 0, rotate: -1, scale: 1 },
         exit: { opacity: 0, x: -80, rotate: -5 },
       };
-  const art = project.illustration ?? project.cover;
+  const art = project.cover;
   const details = [project.category, project.role.split(" · ")[0], project.isConceptual ? "Concept" : null].filter(Boolean);
 
   return (
@@ -37,7 +37,7 @@ export function FeaturedProject({ project, readMinutes }: { project: Project; re
         aria-labelledby={`works-title-${project.slug}`}
       >
         <Sparkles />
-        <div className={project.illustration ? "works-print-art" : "works-print-art works-print-art-photo"}>
+        <div className="works-print-art">
           {art && (
             <Image
               src={art.src}
@@ -45,7 +45,7 @@ export function FeaturedProject({ project, readMinutes }: { project: Project; re
               fill
               quality={85}
               sizes="(max-width: 767px) 92vw, 46vw"
-              className={project.illustration ? "object-contain" : "object-cover"}
+              className="object-cover"
             />
           )}
         </div>

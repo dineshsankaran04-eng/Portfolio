@@ -68,20 +68,14 @@
   color: var(--color-sepia-400);
   pointer-events: none;
 }
-/* The illustration: a cut-out picture sitting straight on the paper */
+/* Real app mockups, framed like a photo laid on the paper */
 [data-section="works"] .works-print-art {
   position: relative;
-  aspect-ratio: 4 / 3;
-  min-height: 15rem;
-}
-/* Stand-in until the illustration exists: the cover, framed like a photo */
-[data-section="works"] .works-print-art-photo {
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 16 / 9;
   border-radius: 0.4rem;
   overflow: hidden;
   outline: 1.5px solid var(--color-ink-900);
   background: var(--color-ink-900);
-  transform: rotate(-2deg);
   box-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.35);
 }
 [data-section="works"] .works-print-text {
@@ -237,12 +231,7 @@
 }
 [data-section="works"] .works-card-art {
   position: relative;
-  margin: 20% 14% 22%;
-  border-radius: 0.4rem;
-  overflow: hidden;
-  outline: 1.5px solid var(--card);
-  outline-offset: 2px;
-  background: var(--card);
+  margin: 18% 4% 16%;
 }
 [data-section="works"] .works-card-band {
   margin-inline: -8%;
@@ -346,12 +335,6 @@
   [data-section="works"] .works-print {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
-  }
-  [data-section="works"] .works-print-art {
-    min-height: 0;
-  }
-  [data-section="works"] .works-print-art-photo {
-    transform: none;
   }
   [data-section="works"] .works-print-text {
     padding: 0 0.25rem 0.5rem;

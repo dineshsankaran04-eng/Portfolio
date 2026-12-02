@@ -21,9 +21,8 @@ export type Project = {
   summary: string; // 2–3 lines on the desk thumbnail: the problem and what changed
   role: string;
   year?: string; // optional: never invented
-  cover?: Img; // the picture on the desk thumbnail (used until the illustration exists)
-  illustration?: Img; // transparent isometric illustration for the desk thumbnail (see docs/WORKS_ILLUSTRATION_PROMPTS.md)
-  cardImage?: Img; // the picture in the middle of the playing card
+  cover?: Img; // real app mockups, shown on the print on the desk
+  illustration?: Img; // transparent isometric illustration in the middle of the playing card (docs/WORKS_ILLUSTRATION_PROMPTS.md)
   symbol: CardSymbol; // corner "suit" of the playing card
   cardColor: string; // the card's border + band colour, taken from the product's own branding
   isConceptual: boolean; // true → outcomes are "intended", never "results"
