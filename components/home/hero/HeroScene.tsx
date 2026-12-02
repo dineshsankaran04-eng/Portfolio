@@ -18,14 +18,19 @@ import concourse from "@/assets/illustrations/works/concourse.webp";
   HERO SCENE: Chennai Central at the Marina, and a walk into the station.
 
   How the scroll works (one pinned scene, two phases):
-   1. Arrive (first ~40%): the waves, name, clouds and mist sink away (nearest first), revealing
-      the station forecourt, and the character walks up to the entrance and steps inside.
-   2. Enter (30% → 100%): a real camera push. Every layer scales around the SAME point (the arch),
+   1. Arrive (0 → ~46%): the waves, name, clouds and mist sink away (nearest first), revealing
+      the forecourt and the path to the door. The character walks up the path with a small step
+      bounce, stops on the threshold of the main entrance, then steps inside into the shade and is gone.
+   2. Enter (12% → 100%, overlapping): a real camera push. Every layer scales around the SAME point (the arch),
       nearer layers faster than farther ones, so depth feels natural. The concourse is seen
       through the arch the whole time and grows until it fills the screen.
       At the very end the bottom of the concourse fades into crimson, and Works continues from there.
 
+  The character lives inside a station-depth camera layer, so the camera can start moving while
+  they walk and they always stay in proportion with the door.
+
   Ownership: GSAP sets transforms on the [data-cam] wrappers and phase-1 layers only.
+  Never put a CSS translate on an element GSAP moves (GSAP folds it into x and the walk drifts).
   The images inside do the CSS load-in. Reduced motion: still composition, no pin.
   Layer positions live in hero.css.
 */
@@ -45,6 +50,7 @@ export function HeroScene() {
       const stage = el.querySelector<HTMLDivElement>(".hero-stage")!;
       const stationBox = el.querySelector<HTMLDivElement>(".hero-l-station")!;
       const charBox = el.querySelector<HTMLDivElement>(".hero-l-character")!;
+      const walker = el.querySelector<HTMLDivElement>(".hero-walker")!;
       const portal = el.querySelector<HTMLDivElement>(".hero-portal")!;
       const portalImg = el.querySelector<HTMLDivElement>(".hero-portal-img")!;
       const cams = gsap.utils.toArray<HTMLElement>("[data-cam]", el);
@@ -62,9 +68,9 @@ export function HeroScene() {
         const vw = el.clientWidth, vh = el.clientHeight;
         const vl = (W - vw) / 2, vr = vl + vw, vt = H - vh, vb = H;
         const sEnd = Math.max((fx - vl) / (fx - al), (vr - fx) / (ar - fx), (fy - vt) / (fy - at), (vb - fy) / (ab - fy)) * 1.06;
-        // the character walks to the arch's doorstep and shrinks to door height (its box is centred with translate -50%, so offsetLeft is its centre)
+        // the character walks to the doorstep and shrinks to door height (its box has zero width, so offsetLeft is its centre)
         const ch = charBox.offsetHeight, cl = charBox.offsetLeft, ct = charBox.offsetTop;
-        Object.assign(geo, { fx, fy, al, ar, at, ab, W, H, sEnd, walk: { x: fx - cl, y: ab - (ct + ch), s: ((ab - at) * 0.62) / ch } });
+        Object.assign(geo, { fx, fy, al, ar, at, ab, W, H, sEnd, walk: { x: fx - cl, y: ab - (ct + ch), s: ((ab - at) * 0.66) / ch } });
         cams.forEach((c) => (c.style.transformOrigin = `${fx}px ${fy}px`));
         portalImg.style.transformOrigin = `${fx}px ${fy}px`;
       };
@@ -117,14 +123,25 @@ export function HeroScene() {
           .to("[data-layer=clouds-front]", { y: () => geo.H * 0.8, duration: 0.42, ease: "power1.in" }, 0)
           .to("[data-layer=mist]", { y: () => geo.H * 0.8, duration: 0.46, ease: "power1.in" }, 0.02)
           .to("[data-layer=clouds-back]", { y: () => geo.H * 0.8, duration: 0.5, ease: "power1.in" }, 0.04)
+          // the walk up the path to the threshold (slows as they arrive)
           .to(
             "[data-layer=character]",
-            { x: () => geo.walk.x, y: () => geo.walk.y, scale: () => geo.walk.s, duration: 0.42, ease: "power1.inOut" },
+            { x: () => geo.walk.x, y: () => geo.walk.y, scale: () => geo.walk.s, duration: 0.34, ease: "power1.out" },
             0,
           )
-          .to("[data-layer=character]", { autoAlpha: 0, duration: 0.06 }, 0.4)
-          // Phase 2: enter (camera push into the arch)
-          .to(cam, { z: 1, duration: 0.7, ease: "power2.in", onUpdate: () => ((z = cam.z), render()) }, 0.3)
+          // footsteps: a small bounce and sway while walking
+          .to(walker, { yPercent: -2.5, rotation: 1.2, duration: 0.0283, repeat: 11, yoyo: true, ease: "sine.inOut" }, 0)
+          // stepping in: further into the hall (smaller, slightly higher), into the shade, gone
+          .to(
+            "[data-layer=character]",
+            { y: () => geo.walk.y - (geo.ab - geo.at) * 0.07, scale: () => geo.walk.s * 0.72, duration: 0.12, ease: "power1.in" },
+            0.34,
+          )
+          .to(walker, { yPercent: -2, rotation: -1, duration: 0.03, repeat: 3, yoyo: true, ease: "sine.inOut" }, 0.34)
+          .to(walker, { filter: "brightness(0.3)", duration: 0.08 }, 0.36)
+          .to("[data-layer=character]", { autoAlpha: 0, duration: 0.05 }, 0.41)
+          // Phase 2: enter (camera push into the arch). Starts gently during the walk, so there is no dead pause.
+          .to(cam, { z: 1, duration: 0.88, ease: "power2.in", onUpdate: () => ((z = cam.z), render()) }, 0.12)
           // Exit: the concourse fades into crimson at the bottom, so Works continues seamlessly below
           .to("[data-layer=exit]", { autoAlpha: 1, duration: 0.12 }, 0.88);
 
@@ -167,11 +184,13 @@ export function HeroScene() {
         {/* The forecourt in front of the station, so it never floats on empty sky once the clouds clear */}
         <div data-cam="ground" className="hero-cam">
           <div className="hero-l hero-l-forecourt" />
+          {/* the path that leads the eye (and the character) to the main entrance */}
+          <div className="hero-l hero-l-path" />
         </div>
 
         <div data-cam="station" className="hero-cam">
           <div className="hero-l hero-l-station">
-            <Image src={station} alt="" preload quality={85} sizes="(max-width: 767px) 150vw, 66vw" className="hero-img" style={layer(0)} />
+            <Image src={station} alt="" preload quality={85} sizes="(max-width: 767px) 300vw, 132vw" className="hero-img" style={layer(0)} />
           </div>
         </div>
 
@@ -184,8 +203,13 @@ export function HeroScene() {
           <Image src={cloudsMid} alt="" quality={85} sizes="(max-width: 767px) 224vw, 116vw" className="hero-img" style={layer(2)} />
         </div>
 
-        <div data-layer="character" className="hero-l hero-l-character">
-          <Image src={character} alt="" preload quality={85} sizes="(max-width: 767px) 60vw, 30vw" className="hero-img" style={layer(3)} />
+        {/* The character moves with the station (same camera depth), so they stay in proportion with the door */}
+        <div data-cam="station" className="hero-cam">
+          <div data-layer="character" className="hero-l hero-l-character">
+            <div className="hero-walker">
+              <Image src={character} alt="" preload quality={85} sizes="(max-width: 767px) 60vw, 30vw" className="hero-img" style={layer(3)} />
+            </div>
+          </div>
         </div>
 
         <div data-layer="waves" className="hero-l hero-l-waves">

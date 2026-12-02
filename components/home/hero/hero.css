@@ -82,14 +82,35 @@
     repeating-linear-gradient(0deg, rgb(16 21 43 / 0.12) 0 1px, transparent 1px 22px),
     linear-gradient(to bottom, #cdb88f, #a8916a 45%, #6b5b40);
 }
+/* Zero-width box at the character's centre line: GSAP walks this box; the figure is centred inside it */
+/* Path to the entrance: narrow at the door, wide at the viewer. Engraved like the rest of the scene. */
+[data-section="hero"] .hero-l-path {
+  left: 0;
+  right: 0;
+  top: 75.6%;
+  bottom: -40%;
+  clip-path: polygon(46.6% 0, 53.8% 0, 72% 100%, 28.4% 100%);
+  background:
+    repeating-linear-gradient(0deg, rgb(16 21 43 / 0.18) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-35deg, rgb(16 21 43 / 0.14) 0 1px, transparent 1px 5px),
+    linear-gradient(to bottom, #9c4a35, #7d2a1c 55%, #4f1810);
+}
 [data-section="hero"] .hero-l-character {
   left: 50%;
   bottom: 12%;
   height: 52%;
+  width: 0;
+  transform-origin: 50% 100%;
+}
+[data-section="hero"] .hero-walker {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 100%;
   translate: -50% 0;
   transform-origin: 50% 100%;
 }
-[data-section="hero"] .hero-l-character .hero-img { height: 100%; width: auto; }
+[data-section="hero"] .hero-l-character .hero-img { height: 100%; width: auto; max-width: none; }
 [data-section="hero"] .hero-l-waves { left: -4%; bottom: -3%; width: 108%; }
 
 /* Solid navy under the waves so nothing shows when they move */
@@ -208,6 +229,7 @@
   [data-section="hero"] .hero-l-mist { bottom: 4%; height: 30%; }
   [data-section="hero"] .hero-l-clouds-front { left: -62%; bottom: 17%; width: 224%; }
   [data-section="hero"] .hero-l-forecourt { top: 66%; }
+  [data-section="hero"] .hero-l-path { top: 66.6%; clip-path: polygon(42.5% 0, 58.5% 0, 92% 100%, 9% 100%); }
   [data-section="hero"] .hero-l-character { bottom: 16%; height: 36%; }
   [data-section="hero"] .hero-l-waves { left: -75%; bottom: 3%; width: 250%; }
   [data-section="hero"] .hero-name { width: 96vw; bottom: 1%; }

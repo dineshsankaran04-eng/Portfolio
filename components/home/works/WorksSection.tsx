@@ -12,12 +12,13 @@ import "./works.css";
 export function WorksSection() {
   return (
     <Section id="works" name="works" theme="crimson">
-      <div className="content-max section-pad relative">
+      {/* Reserved space: at least one full screen, so the hero lands on a real "room" while Works is designed */}
+      <div className="works-room content-max section-pad relative flex min-h-[100svh] flex-col">
         <Eyebrow>Selected works</Eyebrow>
         <h2 className="mt-4 text-display">Departures.</h2>
-        <div className="mt-10 grid gap-6">
-          <Placeholder label="Departures board" note="Split-flap list of works. Selecting one changes the featured project." className="h-64" />
-          <Placeholder label="Hand of ticket cards" note="Fan of project tickets with drag, arrows and keyboard" className="h-72" />
+        <div className="mt-10 grid flex-1 grid-rows-[minmax(14rem,2fr)_minmax(16rem,3fr)] gap-6">
+          <Placeholder label="Departures board" note="Split-flap list of works. Selecting one changes the featured project." className="h-full" />
+          <Placeholder label="Hand of ticket cards" note="Fan of project tickets with drag, arrows and keyboard. This section is designed next." className="h-full" />
         </div>
       </div>
     </Section>
